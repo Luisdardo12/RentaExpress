@@ -1,0 +1,1042 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentExpress - Alquiler de Vehículos</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="https://media.istockphoto.com/id/1332607862/es/vector/dise%C3%B1o-de-la-plantilla-del-logotipo-de-alquiler-de-coches.jpg?s=612x612&w=0&k=20&c=BYvSyjrdg92oFkX7Row8-eQM9rlCrP0F9Ozg5eZ7vO8=" type="image/png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ff4757;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff3742;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .error {
+            color: #ff4757;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-image {
+            height: 200px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .car-info {
+            padding: 1.5rem;
+        }
+
+        .car-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .car-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .car-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        .car-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 1rem 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .reservations-list {
+            margin-top: 2rem;
+        }
+
+        .reservation-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .cars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-car"></i> RentExpress 
+            </div>
+            <div class="user-info" id="userInfo">
+                <span id="welcomeText">Bienvenido, Invitado</span>
+                <button class="btn btn-danger" id="logoutBtn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </header>
+
+        <!-- Login Screen -->
+        <div id="loginScreen" class="card">
+            <div class="login-form">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #667eea;">
+                    <i class="fas fa-user-circle"></i> <span id="authTitle">Iniciar Sesión</span>
+                </h2>
+                
+                <div id="loginAlert"></div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" class="form-control" required>
+                        <div class="error" id="emailError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Contraseña:</label>
+                        <input type="password" id="password" class="form-control" required>
+                        <div class="error" id="passwordError"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> <span id="authButtonText">Iniciar Sesión</span>
+                    </button>
+                </form>
+                
+                <div id="registerFields" class="hidden">
+                    <div class="form-group">
+                        <label for="registerName">Nombre Completo:</label>
+                        <input type="text" id="registerName" class="form-control">
+                        <div class="error" id="nameError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmar Contraseña:</label>
+                        <input type="password" id="confirmPassword" class="form-control">
+                        <div class="error" id="confirmPasswordError"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem; text-align: center;">
+                    <p style="color: #666;">
+                        <span id="authSwitchText">¿No tienes cuenta?</span> 
+                        <button type="button" class="btn" style="background: none; color: #667eea; text-decoration: underline; padding: 0;" id="authSwitchBtn" onclick="toggleAuthMode()">
+                            <a href="register.html">Regístrate aquí</a>
+                        </button>
+                    </p>
+                </div>
+                
+                <div id="testUsers" style="margin-top: 1.5rem; text-align: center; color: #666;">
+                    <p><strong>Usuarios de prueba:</strong></p>
+                    <p>Admin: admin@rentcar.com / admin123</p>
+                    <p>Cliente: cliente@test.com / cliente123</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Screen -->
+        <div id="registerScreen" class="card hidden">
+            <div class="login-form">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #667eea;">
+                    <i class="fas fa-user-plus"></i> Crear Cuenta
+                </h2>
+                
+                <div id="registerAlert"></div>
+                
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regName">Nombre Completo:</label>
+                        <input type="text" id="regName" class="form-control" required>
+                        <div class="error" id="regNameError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regEmail">Email:</label>
+                        <input type="email" id="regEmail" class="form-control" required>
+                        <div class="error" id="regEmailError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regPassword">Contraseña:</label>
+                        <input type="password" id="regPassword" class="form-control" required>
+                        <div class="error" id="regPasswordError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Confirmar Contraseña:</label>
+                        <input type="password" id="regConfirmPassword" class="form-control" required>
+                        <div class="error" id="regConfirmPasswordError"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Crear Cuenta
+                    </button>
+                </form>
+                
+                <div style="margin-top: 1.5rem; text-align: center;">
+                    <p style="color: #666;">
+                        ¿Ya tienes cuenta? 
+                        <button type="button" class="btn" style="background: none; color: #667eea; text-decoration: underline; padding: 0;" onclick="showLoginScreen()">
+                            Inicia sesión aquí
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="hidden">
+            <!-- Stats -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCars">0</div>
+                    <div class="stat-label">Vehículos Disponibles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalReservations">0</div>
+                    <div class="stat-label">Mis Reservas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeReservations">0</div>
+                    <div class="stat-label">Reservas Activas</div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">
+                    <i class="fas fa-cogs"></i> Acciones Rápidas
+                </h3>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="showReservations()">
+                        <i class="fas fa-list"></i> Ver Mis Reservas
+                    </button>
+                    <button class="btn btn-secondary" onclick="refreshCars()">
+                        <i class="fas fa-sync"></i> Actualizar Vehículos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cars Grid -->
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">
+                    <i class="fas fa-car"></i> Vehículos Disponibles
+                </h3>
+                <div id="carsContainer" class="cars-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div id="reservationModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus"></i> Reservar Vehículo</h3>
+                <button class="close-btn" onclick="closeReservationModal()">&times;</button>
+            </div>
+            
+            <div id="reservationAlert"></div>
+            
+            <form id="reservationForm">
+                <input type="hidden" id="selectedCarId">
+                
+                <div class="form-group">
+                    <label for="startDate">Fecha de Inicio:</label>
+                    <input type="date" id="startDate" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="endDate">Fecha de Fin:</label>
+                    <input type="date" id="endDate" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerName">Nombre Completo:</label>
+                    <input type="text" id="customerName" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Teléfono:</label>
+                    <input type="tel" id="customerPhone" class="form-control" required>
+                </div>
+                
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        <i class="fas fa-check"></i> Confirmar Reserva
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeReservationModal()">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reservations Modal -->
+    <div id="reservationsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-list"></i> Mis Reservas</h3>
+                <button class="close-btn" onclick="closeReservationsModal()">&times;</button>
+            </div>
+            
+            <div id="reservationsList" class="reservations-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos simulada con JSON
+        const database = {
+            users: [
+                {
+                    id: 1,
+                    email: "admin@rentcar.com",
+                    password: "admin123",
+                    name: "Administrador",
+                    role: "admin"
+                },
+                {
+                    id: 2,
+                    email: "cliente@test.com",
+                    password: "cliente123",
+                    name: "Juan Pérez",
+                    role: "customer"
+                }
+            ],
+            cars: [
+                {
+                    id: 1,
+                    brand: "Toyota",
+                    model: "Corolla",
+                    year: 2023,
+                    pricePerDay: 50,
+                    transmission: "Automático",
+                    passengers: 5,
+                    fuel: "Gasolina",
+                    available: true,
+                    image: "https://img.supercarros.com/AdsPhotos/1024x768/0/13303295.jpg?wmo=a2c9f2885c9b8576228da265a6d88f0327c6ff2a4a09209087ebc67bb1a1740a4ade3a9a53329e974fb9eec4d742322cb3cb8935071bfa0f05cb549629c4afc4",
+                    imageAlt: "Toyota Corolla 2023 sedan color blanco estacionado en concesionario moderno con iluminación profesional"
+                },
+                {
+                    id: 2,
+                    brand: "Honda",
+                    model: "CR-V",
+                    year: 2023,
+                    pricePerDay: 75,
+                    transmission: "Automático",
+                    passengers: 7,
+                    fuel: "Híbrido",
+                    available: true,
+                    image: "https://carrosrd-media.s3.amazonaws.com/listings/64147/full_17205466280284672.jpg",
+                    imageAlt: "Honda CR-V 2023 SUV color gris metalizado en paisaje montañoso con cielo azul de fondo"
+                },
+                {
+                    id: 3,
+                    brand: "BMW",
+                    model: "Serie 3",
+                    year: 2023,
+                    pricePerDay: 120,
+                    transmission: "Automático",
+                    passengers: 5,
+                    fuel: "Gasolina",
+                    available: true,
+                    image: "https://www.trendcars.es/wp-content/uploads/2023/10/0.1-14.jpg",
+                    imageAlt: "BMW Serie 3 2023 sedan deportivo color negro brillante en estacionamiento de lujo con edificios modernos"
+                },
+                {
+                    id: 4,
+                    brand: "Ford",
+                    model: "Explorer",
+                    year: 2022,
+                    pricePerDay: 85,
+                    transmission: "Automático",
+                    passengers: 7,
+                    fuel: "Gasolina",
+                    available: true,
+                    image: "https://di-sitebuilder-assets.dealerinspire.com/Ford/MLP/Explorer/2022/color-Stone-Blue.jpg",
+                    imageAlt: "Ford Explorer 2022 SUV familiar color azul oscuro en camino rural con árboles verdes alrededor"
+                },
+                {
+                    id: 5,
+                    brand: "Tesla",
+                    model: "Model 3",
+                    year: 2023,
+                    pricePerDay: 100,
+                    transmission: "Automático",
+                    passengers: 5,
+                    fuel: "Eléctrico",
+                    available: true,
+                    image: "https://media.drive.com.au/obj/tx_q:70,rs:auto:1920:1080:1/driveau/upload/cms/uploads/vxucz4abcfjc8metxfjb",
+                    imageAlt: "Tesla Model 3 2023 sedán eléctrico color rojo en estación de carga con paneles solares al fondo"
+                },
+                {
+                    id: 6,
+                    brand: "Chevrolet",
+                    model: "Tahoe",
+                    year: 2023,
+                    pricePerDay: 95,
+                    transmission: "Automático",
+                    passengers: 8,
+                    fuel: "Gasolina",
+                    available: true,
+                    image: "https://www.batistacabrerarentacar.com/uploads/img/17162957121b.jpg",
+                    imageAlt: "Chevrolet Tahoe 2023 SUV grande color blanco en playa con arena dorada y océano azul de fondo"
+                }
+            ],
+            reservations: []
+        };
+
+        // Estado de la aplicación
+        let currentUser = null;
+        let isLoggedIn = false;
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+        });
+
+        function initializeApp() {
+            // Cargar usuarios guardados
+            const savedUsers = localStorage.getItem('rentcar_users');
+            if (savedUsers) {
+                try {
+                    database.users = JSON.parse(savedUsers);
+                } catch (e) {
+                    console.error('Error loading saved users');
+                }
+            }
+            
+            // Verificar si hay una sesión activa
+            const savedSession = localStorage.getItem('rentcar_session');
+            if (savedSession) {
+                try {
+                    const sessionData = JSON.parse(savedSession);
+                    if (sessionData.expiresAt > Date.now()) {
+                        currentUser = sessionData.user;
+                        isLoggedIn = true;
+                        showDashboard();
+                        return;
+                    } else {
+                        localStorage.removeItem('rentcar_session');
+                    }
+                } catch (e) {
+                    localStorage.removeItem('rentcar_session');
+                }
+            }
+            
+            showLoginScreen();
+        }
+
+        function setupEventListeners() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            
+            // Register form
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            
+            // Reservation form
+            document.getElementById('reservationForm').addEventListener('submit', handleReservation);
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('startDate').min = today;
+            document.getElementById('endDate').min = today;
+            
+            // Update end date minimum when start date changes
+            document.getElementById('startDate').addEventListener('change', function() {
+                document.getElementById('endDate').min = this.value;
+            });
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            clearErrors();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Validación frontend
+            let hasErrors = false;
+            
+            if (!validateEmail(email)) {
+                showError('emailError', 'Por favor ingrese un email válido');
+                hasErrors = true;
+            }
+            
+            if (password.length < 6) {
+                showError('passwordError', 'La contraseña debe tener al menos 6 caracteres');
+                hasErrors = true;
+            }
+            
+            if (hasErrors) return;
+            
+            // Verificar credenciales
+            const user = database.users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                isLoggedIn = true;
+                
+                // Crear sesión
+                const sessionData = {
+                    user: user,
+                    expiresAt: Date.now() + (24 * 60 * 60 * 1000) // 24 horas
+                };
+                localStorage.setItem('rentcar_session', JSON.stringify(sessionData));
+                
+                showAlert('loginAlert', 'Inicio de sesión exitoso', 'success');
+                setTimeout(() => {
+                    showDashboard();
+                }, 1000);
+            } else {
+                showAlert('loginAlert', 'Email o contraseña incorrectos', 'error');
+            }
+        }
+
+        function showLoginScreen() {
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('userInfo').style.display = 'none';
+        }
+
+        function showDashboard() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('registerScreen').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('userInfo').style.display = 'flex';
+            document.getElementById('welcomeText').textContent = `Bienvenido, ${currentUser.name}`;
+            
+            loadDashboardData();
+            loadCars();
+        }
+
+        function loadDashboardData() {
+            const availableCars = database.cars.filter(car => car.available).length;
+            const userReservations = getUserReservations();
+            const activeReservations = userReservations.filter(r => new Date(r.endDate) >= new Date()).length;
+            
+            document.getElementById('totalCars').textContent = availableCars;
+            document.getElementById('totalReservations').textContent = userReservations.length;
+            document.getElementById('activeReservations').textContent = activeReservations;
+        }
+
+        function loadCars() {
+            const container = document.getElementById('carsContainer');
+            const availableCars = database.cars.filter(car => car.available);
+            
+            if (availableCars.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666;">No hay vehículos disponibles en este momento.</p>';
+                return;
+            }
+            
+            container.innerHTML = availableCars.map(car => `
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="${car.image}" alt="${car.imageAlt}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div style="display: none; align-items: center; justify-content: center; color: #999; flex-direction: column;">
+                            <i class="fas fa-car" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <span>Imagen no disponible</span>
+                        </div>
+                    </div>
+                    <div class="car-info">
+                        <div class="car-title">${car.brand} ${car.model} ${car.year}</div>
+                        <div class="car-details">
+                            <div class="car-detail">
+                                <i class="fas fa-cog"></i>
+                                <span>${car.transmission}</span>
+                            </div>
+                            <div class="car-detail">
+                                <i class="fas fa-users"></i>
+                                <span>${car.passengers} pasajeros</span>
+                            </div>
+                            <div class="car-detail">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>${car.fuel}</span>
+                            </div>
+                        </div>
+                        <div class="car-price">$${car.pricePerDay}/día</div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="openReservationModal(${car.id})">
+                            <i class="fas fa-calendar-plus"></i> Reservar Ahora
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openReservationModal(carId) {
+            const car = database.cars.find(c => c.id === carId);
+            if (!car) return;
+            
+            document.getElementById('selectedCarId').value = carId;
+            document.getElementById('customerName').value = currentUser.name;
+            document.getElementById('reservationModal').classList.remove('hidden');
+            
+            // Clear previous alerts
+            document.getElementById('reservationAlert').innerHTML = '';
+        }
+
+        function closeReservationModal() {
+            document.getElementById('reservationModal').classList.add('hidden');
+            document.getElementById('reservationForm').reset();
+        }
+
+        function handleReservation(e) {
+            e.preventDefault();
+            
+            const carId = parseInt(document.getElementById('selectedCarId').value);
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const customerName = document.getElementById('customerName').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            
+            // Validaciones
+            if (new Date(startDate) >= new Date(endDate)) {
+                showAlert('reservationAlert', 'La fecha de fin debe ser posterior a la fecha de inicio', 'error');
+                return;
+            }
+            
+            if (new Date(startDate) < new Date()) {
+                showAlert('reservationAlert', 'La fecha de inicio no puede ser anterior a hoy', 'error');
+                return;
+            }
+            
+            // Crear reserva
+            const reservation = {
+                id: Date.now(),
+                carId: carId,
+                userId: currentUser.id,
+                startDate: startDate,
+                endDate: endDate,
+                customerName: customerName,
+                customerPhone: customerPhone,
+                status: 'active',
+                createdAt: new Date().toISOString()
+            };
+            
+            database.reservations.push(reservation);
+            
+            // Guardar en localStorage para persistencia
+            localStorage.setItem('rentcar_reservations', JSON.stringify(database.reservations));
+            
+            showAlert('reservationAlert', 'Reserva creada exitosamente', 'success');
+            
+            setTimeout(() => {
+                closeReservationModal();
+                loadDashboardData();
+            }, 1500);
+        }
+
+        function showReservations() {
+            const userReservations = getUserReservations();
+            const container = document.getElementById('reservationsList');
+            
+            if (userReservations.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666;">No tienes reservas aún.</p>';
+            } else {
+                container.innerHTML = userReservations.map(reservation => {
+                    const car = database.cars.find(c => c.id === reservation.carId);
+                    const isActive = new Date(reservation.endDate) >= new Date();
+                    
+                    return `
+                        <div class="reservation-item">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                <div>
+                                    <strong>${car ? `${car.brand} ${car.model}` : 'Vehículo no encontrado'}</strong>
+                                    <div style="color: #666; font-size: 0.875rem;">
+                                        Reserva #${reservation.id}
+                                    </div>
+                                </div>
+                                <span style="background: ${isActive ? '#28a745' : '#6c757d'}; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">
+                                    ${isActive ? 'Activa' : 'Finalizada'}
+                                </span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; font-size: 0.875rem;">
+                                <div>
+                                    <strong>Inicio:</strong><br>
+                                    ${formatDate(reservation.startDate)}
+                                </div>
+                                <div>
+                                    <strong>Fin:</strong><br>
+                                    ${formatDate(reservation.endDate)}
+                                </div>
+                                <div>
+                                    <strong>Cliente:</strong><br>
+                                    ${reservation.customerName}
+                                </div>
+                                <div>
+                                    <strong>Teléfono:</strong><br>
+                                    ${reservation.customerPhone}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            document.getElementById('reservationsModal').classList.remove('hidden');
+        }
+
+        function closeReservationsModal() {
+            document.getElementById('reservationsModal').classList.add('hidden');
+        }
+
+        function getUserReservations() {
+            // Cargar reservas del localStorage
+            const savedReservations = localStorage.getItem('rentcar_reservations');
+            if (savedReservations) {
+                database.reservations = JSON.parse(savedReservations);
+            }
+            
+            return database.reservations.filter(r => r.userId === currentUser.id);
+        }
+
+        function refreshCars() {
+            loadCars();
+            loadDashboardData();
+            showAlert('', 'Vehículos actualizados', 'success');
+        }
+
+        function logout() {
+            localStorage.removeItem('rentcar_session');
+            currentUser = null;
+            isLoggedIn = false;
+            showLoginScreen();
+            
+            // Reset form
+            document.getElementById('loginForm').reset();
+            clearErrors();
+        }
+
+        // Utility functions
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function showError(elementId, message) {
+            document.getElementById(elementId).textContent = message;
+        }
+
+        function clearErrors() {
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('passwordError').textContent = '';
+        }
+
+        function clearRegisterErrors() {
+            const errorIds = ['regNameError', 'regEmailError', 'regPasswordError', 'regConfirmPasswordError'];
+            errorIds.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) element.textContent = '';
+            });
+        }
+
+        function showAlert(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            if (!container) {
+                // Show global alert
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type}`;
+                alertDiv.textContent = message;
+                document.body.insertBefore(alertDiv, document.body.firstChild);
+                
+                setTimeout(() => {
+                    alertDiv.remove();
+                }, 3000);
+                return;
+            }
+            
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 3000);
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('es-ES', {
+                weekday: 'short',
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                closeReservationModal();
+                closeReservationsModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
